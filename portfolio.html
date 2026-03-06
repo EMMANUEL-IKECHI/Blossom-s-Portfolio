@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Portfolio | Blossom</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --bloom-coral: #E8614A;
+      --bloom-sand: #F5EDE3;
+      --bloom-deep: #1A1212;
+      --bloom-warm: #C94B30;
+      --bloom-muted: #7A6A62;
+      --bloom-light: #FDF8F4;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'DM Sans', sans-serif; background: var(--bloom-light); color: var(--bloom-deep); }
+    h1, h2, h3, h4 { font-family: 'Playfair Display', serif; }
+
+    .navbar { background: rgba(253,248,244,0.95) !important; backdrop-filter: blur(10px); border-bottom: 1px solid rgba(232,97,74,0.15); padding: 1rem 0; position: sticky; top: 0; z-index: 1000; }
+    .navbar-brand { font-family: 'Playfair Display', serif; font-size: 1.6rem; font-weight: 900; color: var(--bloom-coral) !important; letter-spacing: -1px; }
+    .navbar-brand span { color: var(--bloom-deep); }
+    .nav-link { font-weight: 500; color: var(--bloom-deep) !important; font-size: 0.9rem; letter-spacing: 0.5px; text-transform: uppercase; padding: 0.5rem 1rem !important; position: relative; transition: color 0.3s; }
+    .nav-link::after { content: ''; position: absolute; bottom: 0; left: 1rem; right: 1rem; height: 2px; background: var(--bloom-coral); transform: scaleX(0); transition: transform 0.3s ease; }
+    .nav-link:hover { color: var(--bloom-coral) !important; }
+    .nav-link:hover::after, .nav-link.active::after { transform: scaleX(1); }
+    .nav-link.active { color: var(--bloom-coral) !important; }
+    .navbar-toggler { border: 1.5px solid var(--bloom-coral); }
+    .navbar-toggler-icon { background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='%23E8614A' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e"); }
+
+    .page-hero { background: var(--bloom-sand); padding: 5rem 0 4rem; text-align: center; position: relative; overflow: hidden; }
+    .page-hero::before { content: ''; position: absolute; top: -80px; right: -80px; width: 350px; height: 350px; background: radial-gradient(circle, rgba(232,97,74,0.12) 0%, transparent 70%); border-radius: 50%; }
+    .page-hero-label { display: inline-block; background: var(--bloom-coral); color: #fff; font-size: 0.75rem; font-weight: 500; letter-spacing: 2px; text-transform: uppercase; padding: 0.4rem 1rem; border-radius: 2px; margin-bottom: 1.2rem; }
+    .page-hero h1 { font-size: clamp(2.5rem, 5vw, 4rem); font-weight: 900; letter-spacing: -2px; }
+    .page-hero p { color: var(--bloom-muted); max-width: 500px; margin: 1rem auto 0; line-height: 1.7; }
+
+    .section-label { display: inline-block; color: var(--bloom-coral); font-size: 0.75rem; font-weight: 500; letter-spacing: 3px; text-transform: uppercase; margin-bottom: 0.75rem; }
+    .section-title { font-size: clamp(1.8rem, 3.5vw, 2.5rem); font-weight: 900; letter-spacing: -1px; margin-bottom: 1rem; }
+    .section-divider { width: 50px; height: 3px; background: var(--bloom-coral); margin-bottom: 1.5rem; }
+
+    /* FILTER TABS */
+    .filter-section { padding: 3rem 0 1rem; }
+    .filter-tabs { display: flex; gap: 0.5rem; flex-wrap: wrap; justify-content: center; }
+    .filter-btn {
+      padding: 0.5rem 1.25rem;
+      border: 1.5px solid rgba(232,97,74,0.3);
+      background: transparent;
+      color: var(--bloom-muted);
+      border-radius: 25px;
+      font-size: 0.85rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.3s;
+      font-family: 'DM Sans', sans-serif;
+    }
+    .filter-btn:hover, .filter-btn.active { background: var(--bloom-coral); color: #fff; border-color: var(--bloom-coral); }
+
+    /* PORTFOLIO GRID */
+    .portfolio-section { padding: 3rem 0 6rem; }
+
+    .port-card {
+      background: #fff;
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1px solid rgba(232,97,74,0.1);
+      transition: all 0.35s ease;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+    }
+    .port-card:hover { transform: translateY(-10px); box-shadow: 0 30px 70px rgba(232,97,74,0.15); border-color: rgba(232,97,74,0.3); }
+
+    .port-img {
+      height: 220px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .port-img-emoji { font-size: 4rem; z-index: 1; }
+    .port-img-overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(232,97,74,0.9);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+    .port-card:hover .port-img-overlay { opacity: 1; }
+    .port-img-overlay a { color: #fff; text-decoration: none; display: flex; flex-direction: column; align-items: center; gap: 0.5rem; font-size: 0.9rem; font-weight: 500; }
+    .port-img-overlay .material-icons { font-size: 2rem; }
+
+    .port-body { padding: 1.75rem; flex: 1; display: flex; flex-direction: column; }
+    .port-tags { display: flex; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 0.8rem; }
+    .port-tag-badge { font-size: 0.72rem; color: var(--bloom-coral); background: rgba(232,97,74,0.1); padding: 0.25rem 0.6rem; border-radius: 3px; font-weight: 500; text-transform: uppercase; letter-spacing: 1px; }
+    .port-title { font-family: 'Playfair Display', serif; font-size: 1.25rem; font-weight: 700; margin-bottom: 0.6rem; }
+    .port-desc { font-size: 0.9rem; color: var(--bloom-muted); line-height: 1.7; flex: 1; }
+    .port-links { display: flex; gap: 0.75rem; margin-top: 1.25rem; }
+    .port-link { font-size: 0.85rem; font-weight: 500; color: var(--bloom-coral); text-decoration: none; display: inline-flex; align-items: center; gap: 0.3rem; transition: all 0.2s; }
+    .port-link:hover { color: var(--bloom-warm); gap: 0.5rem; }
+    .port-link .material-icons { font-size: 1rem; }
+
+    /* FEATURED PROJECT */
+    .featured-project { padding: 5rem 0; background: var(--bloom-sand); }
+    .featured-card { background: #fff; border-radius: 12px; overflow: hidden; border: 1px solid rgba(232,97,74,0.15); }
+    .featured-visual { height: 100%; min-height: 300px; display: flex; align-items: center; justify-content: center; font-size: 6rem; }
+
+    footer { background: var(--bloom-deep); color: rgba(255,255,255,0.6); padding: 2rem 0; text-align: center; font-size: 0.88rem; }
+    footer a { color: var(--bloom-coral); text-decoration: none; }
+    footer .footer-name { font-family: 'Playfair Display', serif; color: #fff; font-size: 1.4rem; margin-bottom: 0.5rem; }
+    footer .social-links { display: flex; justify-content: center; gap: 1rem; margin: 1rem 0; }
+    footer .social-links a { width: 36px; height: 36px; border: 1px solid rgba(255,255,255,0.2); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: rgba(255,255,255,0.6); transition: all 0.3s; }
+    footer .social-links a:hover { border-color: var(--bloom-coral); color: var(--bloom-coral); }
+
+    .fade-in { opacity: 0; transform: translateY(25px); transition: all 0.8s ease; }
+    .fade-in.visible { opacity: 1; transform: translateY(0); }
+  </style>
+</head>
+<body>
+
+  <nav class="navbar navbar-expand-lg">
+    <div class="container">
+      <a class="navbar-brand" href="index.html">Blossom<span>.</span></a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse justify-content-end" id="navMenu">
+        <ul class="navbar-nav gap-1">
+          <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+          <li class="nav-item"><a class="nav-link active" href="portfolio.html">Portfolio</a></li>
+          <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <section class="page-hero">
+    <div class="container position-relative" style="z-index:1">
+      <span class="page-hero-label">My Work</span>
+      <h1>Projects & <span style="color:var(--bloom-coral)">Creations</span></h1>
+      <p>A collection of web projects built during my learning journey, each representing a skill milestone.</p>
+    </div>
+  </section>
+
+  <!-- FILTERS -->
+  <section class="filter-section">
+    <div class="container text-center">
+      <div class="filter-tabs">
+        <button class="filter-btn active" data-filter="all">All Projects</button>
+        <button class="filter-btn" data-filter="html">HTML/CSS</button>
+        <button class="filter-btn" data-filter="js">JavaScript</button>
+        <button class="filter-btn" data-filter="bootstrap">Bootstrap</button>
+        <button class="filter-btn" data-filter="design">UI Design</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- PORTFOLIO GRID -->
+  <section class="portfolio-section">
+    <div class="container">
+      <div class="row g-4" id="portfolioGrid">
+
+        <div class="col-md-6 col-lg-4 fade-in port-item" data-category="html bootstrap">
+          <div class="port-card">
+            <div class="port-img" style="background: linear-gradient(135deg, #fde8e4, #f5c6c0);">
+              <div class="port-img-emoji">🌐</div>
+              <div class="port-img-overlay">
+                <a href="#">
+                  <span class="material-icons">open_in_new</span>
+                  View Project
+                </a>
+              </div>
+            </div>
+            <div class="port-body">
+              <div class="port-tags">
+                <span class="port-tag-badge">HTML5</span>
+                <span class="port-tag-badge">CSS3</span>
+                <span class="port-tag-badge">Bootstrap</span>
+              </div>
+              <div class="port-title">Product Landing Page</div>
+              <div class="port-desc">A fully responsive landing page with hero section, features grid, testimonials, and call-to-action. Built using Bootstrap's grid and custom CSS.</div>
+              <div class="port-links">
+                <a href="#" class="port-link"><span class="material-icons">open_in_new</span> Live Demo</a>
+                <a href="#" class="port-link"><span class="material-icons">code</span> Source</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-6 col-lg-4 fade-in port-item" data-category="js design">
+          <div class="port-card">
+            <div class="port-img" style="background: linear-gradient(135deg, #e8f4e4, #c8e6c0);">
+              <div class="port-img-emoji">📋</div>
+              <div class="port-img-overlay">
+                <a href="#">
+                  <span class="material-icons">open_in_new</span>
+                  View Project
+                </a>
+              </div>
+            </div>
+            <div class="port-body">
+              <div class="port-tags">
+                <span class="port-tag-badge">JavaScript</span>
+                <span class="port-tag-badge">CSS3</span>
+              </div>
+              <div class="port-title">Task Manager App</div>
+              <div class="port-desc">An interactive to-do list with add, complete, and delete functionality. Features local state management and smooth CSS animations.</div>
+              <div class="port-links">
+                <a href="#" class="port-link"><span class="material-icons">open_in_new</span> Live Demo</a>
+                <a href="#" class="port-link"><span class="material-icons">code</span> Source</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-6 col-lg-4 fade-in port-item" data-category="bootstrap design">
+          <div class="port-card">
+            <div class="port-img" style="background: linear-gradient(135deg, #e8e4f4, #c0b8e6);">
+              <div class="port-img-emoji">📊</div>
+              <div class="port-img-overlay">
+                <a href="#">
+                  <span class="material-icons">open_in_new</span>
+                  View Project
+                </a>
+              </div>
+            </div>
+            <div class="port-body">
+              <div class="port-tags">
+                <span class="port-tag-badge">Bootstrap</span>
+                <span class="port-tag-badge">Material UI</span>
+              </div>
+              <div class="port-title">Admin Dashboard</div>
+              <div class="port-desc">A responsive admin dashboard layout with sidebar navigation, stat cards, and data tables — designed using Bootstrap 5 components.</div>
+              <div class="port-links">
+                <a href="#" class="port-link"><span class="material-icons">open_in_new</span> Live Demo</a>
+                <a href="#" class="port-link"><span class="material-icons">code</span> Source</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-6 col-lg-4 fade-in port-item" data-category="js html">
+          <div class="port-card">
+            <div class="port-img" style="background: linear-gradient(135deg, #fff3e0, #ffe0b2);">
+              <div class="port-img-emoji">📬</div>
+              <div class="port-img-overlay">
+                <a href="#">
+                  <span class="material-icons">open_in_new</span>
+                  View Project
+                </a>
+              </div>
+            </div>
+            <div class="port-body">
+              <div class="port-tags">
+                <span class="port-tag-badge">JavaScript</span>
+                <span class="port-tag-badge">HTML5</span>
+              </div>
+              <div class="port-title">Contact Form with Validation</div>
+              <div class="port-desc">A multi-field contact form featuring real-time JavaScript validation, error states, and animated success feedback messages.</div>
+              <div class="port-links">
+                <a href="#" class="port-link"><span class="material-icons">open_in_new</span> Live Demo</a>
+                <a href="#" class="port-link"><span class="material-icons">code</span> Source</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-6 col-lg-4 fade-in port-item" data-category="html design">
+          <div class="port-card">
+            <div class="port-img" style="background: linear-gradient(135deg, #fce4ec, #f8bbd0);">
+              <div class="port-img-emoji">🎨</div>
+              <div class="port-img-overlay">
+                <a href="#">
+                  <span class="material-icons">open_in_new</span>
+                  View Project
+                </a>
+              </div>
+            </div>
+            <div class="port-body">
+              <div class="port-tags">
+                <span class="port-tag-badge">HTML5</span>
+                <span class="port-tag-badge">CSS3</span>
+                <span class="port-tag-badge">Animations</span>
+              </div>
+              <div class="port-title">CSS Art & Animations</div>
+              <div class="port-desc">A creative showcase of pure CSS animations, keyframes, and transitions — no JavaScript needed. Exploring the artistic potential of CSS.</div>
+              <div class="port-links">
+                <a href="#" class="port-link"><span class="material-icons">open_in_new</span> Live Demo</a>
+                <a href="#" class="port-link"><span class="material-icons">code</span> Source</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-6 col-lg-4 fade-in port-item" data-category="bootstrap js">
+          <div class="port-card">
+            <div class="port-img" style="background: linear-gradient(135deg, #e0f7fa, #b2ebf2);">
+              <div class="port-img-emoji">🛒</div>
+              <div class="port-img-overlay">
+                <a href="#">
+                  <span class="material-icons">open_in_new</span>
+                  View Project
+                </a>
+              </div>
+            </div>
+            <div class="port-body">
+              <div class="port-tags">
+                <span class="port-tag-badge">Bootstrap</span>
+                <span class="port-tag-badge">JavaScript</span>
+              </div>
+              <div class="port-title">Product Catalogue</div>
+              <div class="port-desc">A filterable product catalogue with Bootstrap cards, search functionality, and a shopping cart counter built with vanilla JavaScript.</div>
+              <div class="port-links">
+                <a href="#" class="port-link"><span class="material-icons">open_in_new</span> Live Demo</a>
+                <a href="#" class="port-link"><span class="material-icons">code</span> Source</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURED PROJECT -->
+  <section class="featured-project">
+    <div class="container">
+      <div class="row justify-content-center mb-5">
+        <div class="col-lg-6 text-center fade-in">
+          <span class="section-label">Highlight</span>
+          <h2 class="section-title">This Website</h2>
+          <div class="section-divider mx-auto"></div>
+        </div>
+      </div>
+      <div class="row fade-in">
+        <div class="col-12">
+          <div class="featured-card">
+            <div class="row g-0 align-items-center">
+              <div class="col-lg-5">
+                <div class="featured-visual" style="background: linear-gradient(135deg, var(--bloom-sand), #fde8e4);">
+                  🌸
+                </div>
+              </div>
+              <div class="col-lg-7 p-4 p-lg-5">
+                <span class="section-label">IFT 203 Final Project</span>
+                <h3 style="font-family:'Playfair Display',serif; font-size:2rem; font-weight:900; letter-spacing:-1px; margin-bottom:1rem;">Blossom's Personal Website</h3>
+                <p style="color:var(--bloom-muted); line-height:1.8; margin-bottom:1.5rem;">
+                  This multi-page personal website is the Final Lab Project for IFT 203 (Introduction to Web Technology). It was designed and built from scratch using Bootstrap 5 for layout and responsive design, Material Icons for UI components, and vanilla JavaScript for interactivity.
+                </p>
+                <div class="d-flex flex-wrap gap-2 mb-3">
+                  <span class="port-tag-badge">HTML5 Semantic</span>
+                  <span class="port-tag-badge">CSS3 / Flexbox</span>
+                  <span class="port-tag-badge">Bootstrap 5</span>
+                  <span class="port-tag-badge">Material Icons</span>
+                  <span class="port-tag-badge">JavaScript</span>
+                  <span class="port-tag-badge">Responsive</span>
+                  <span class="port-tag-badge">Media Queries</span>
+                </div>
+                <a href="contact.html" class="port-link" style="font-size:1rem;">
+                  <span class="material-icons">mail</span> Get in touch about this project
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      <div class="footer-name">Blossom.</div>
+      <div class="social-links">
+        <a href="#"><span class="material-icons" style="font-size:1rem">code</span></a>
+        <a href="#"><span class="material-icons" style="font-size:1rem">alternate_email</span></a>
+        <a href="#"><span class="material-icons" style="font-size:1rem">link</span></a>
+      </div>
+      <p>© 2025 Blossom. Built with Bootstrap 5 & Material Design · IFT 203 Final Lab Project</p>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((e, i) => {
+        if (e.isIntersecting) setTimeout(() => e.target.classList.add('visible'), i * 100);
+      });
+    }, { threshold: 0.1 });
+    document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+    // Filter functionality
+    const filterBtns = document.querySelectorAll('.filter-btn');
+    const portItems = document.querySelectorAll('.port-item');
+
+    filterBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        filterBtns.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const filter = btn.dataset.filter;
+        portItems.forEach(item => {
+          const cats = item.dataset.category;
+          if (filter === 'all' || cats.includes(filter)) {
+            item.style.display = '';
+            setTimeout(() => item.querySelector('.port-card').style.opacity = '1', 50);
+          } else {
+            item.style.display = 'none';
+          }
+        });
+      });
+    });
+  </script>
+</body>
+</html>

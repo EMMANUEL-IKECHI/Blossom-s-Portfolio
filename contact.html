@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Contact | Blossom</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --bloom-coral: #E8614A;
+      --bloom-sand: #F5EDE3;
+      --bloom-deep: #1A1212;
+      --bloom-warm: #C94B30;
+      --bloom-muted: #7A6A62;
+      --bloom-light: #FDF8F4;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'DM Sans', sans-serif; background: var(--bloom-light); color: var(--bloom-deep); }
+    h1, h2, h3, h4 { font-family: 'Playfair Display', serif; }
+
+    .navbar { background: rgba(253,248,244,0.95) !important; backdrop-filter: blur(10px); border-bottom: 1px solid rgba(232,97,74,0.15); padding: 1rem 0; position: sticky; top: 0; z-index: 1000; }
+    .navbar-brand { font-family: 'Playfair Display', serif; font-size: 1.6rem; font-weight: 900; color: var(--bloom-coral) !important; letter-spacing: -1px; }
+    .navbar-brand span { color: var(--bloom-deep); }
+    .nav-link { font-weight: 500; color: var(--bloom-deep) !important; font-size: 0.9rem; letter-spacing: 0.5px; text-transform: uppercase; padding: 0.5rem 1rem !important; position: relative; transition: color 0.3s; }
+    .nav-link::after { content: ''; position: absolute; bottom: 0; left: 1rem; right: 1rem; height: 2px; background: var(--bloom-coral); transform: scaleX(0); transition: transform 0.3s ease; }
+    .nav-link:hover { color: var(--bloom-coral) !important; }
+    .nav-link:hover::after, .nav-link.active::after { transform: scaleX(1); }
+    .nav-link.active { color: var(--bloom-coral) !important; }
+    .navbar-toggler { border: 1.5px solid var(--bloom-coral); }
+    .navbar-toggler-icon { background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='%23E8614A' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e"); }
+
+    .page-hero { background: var(--bloom-sand); padding: 5rem 0 4rem; text-align: center; position: relative; overflow: hidden; }
+    .page-hero::before { content: ''; position: absolute; top: -80px; right: -80px; width: 350px; height: 350px; background: radial-gradient(circle, rgba(232,97,74,0.12) 0%, transparent 70%); border-radius: 50%; }
+    .page-hero-label { display: inline-block; background: var(--bloom-coral); color: #fff; font-size: 0.75rem; font-weight: 500; letter-spacing: 2px; text-transform: uppercase; padding: 0.4rem 1rem; border-radius: 2px; margin-bottom: 1.2rem; }
+    .page-hero h1 { font-size: clamp(2.5rem, 5vw, 4rem); font-weight: 900; letter-spacing: -2px; }
+    .page-hero p { color: var(--bloom-muted); max-width: 480px; margin: 1rem auto 0; line-height: 1.7; }
+
+    .section-label { display: inline-block; color: var(--bloom-coral); font-size: 0.75rem; font-weight: 500; letter-spacing: 3px; text-transform: uppercase; margin-bottom: 0.75rem; }
+    .section-title { font-size: clamp(1.8rem, 3.5vw, 2.5rem); font-weight: 900; letter-spacing: -1px; margin-bottom: 1rem; }
+    .section-divider { width: 50px; height: 3px; background: var(--bloom-coral); margin-bottom: 1.5rem; }
+
+    /* CONTACT SECTION */
+    .contact-section { padding: 6rem 0; }
+
+    /* INFO CARDS */
+    .contact-info-card {
+      background: #fff;
+      border-radius: 8px;
+      padding: 1.5rem;
+      border: 1px solid rgba(232,97,74,0.1);
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 1.25rem;
+      transition: all 0.3s;
+    }
+    .contact-info-card:hover { border-color: var(--bloom-coral); transform: translateX(5px); }
+    .contact-icon { width: 48px; height: 48px; background: rgba(232,97,74,0.1); border-radius: 8px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .contact-icon .material-icons { color: var(--bloom-coral); }
+    .contact-info-label { font-size: 0.75rem; color: var(--bloom-muted); text-transform: uppercase; letter-spacing: 1px; }
+    .contact-info-val { font-weight: 500; font-size: 0.95rem; }
+
+    /* AVAILABILITY BADGE */
+    .availability { display: inline-flex; align-items: center; gap: 0.6rem; background: rgba(50, 180, 100, 0.1); border: 1px solid rgba(50,180,100,0.3); border-radius: 25px; padding: 0.5rem 1.25rem; font-size: 0.85rem; font-weight: 500; color: #1a7a40; margin-top: 1.5rem; }
+    .avail-dot { width: 8px; height: 8px; background: #32b464; border-radius: 50%; animation: pulse-green 1.5s infinite; }
+    @keyframes pulse-green { 0%, 100% { opacity: 1; } 50% { opacity: 0.4; } }
+
+    /* FORM */
+    .contact-form-wrap { background: #fff; border-radius: 12px; padding: 2.5rem; border: 1px solid rgba(232,97,74,0.1); }
+    .form-floating label { color: var(--bloom-muted); font-size: 0.9rem; }
+    .form-control {
+      border: 1.5px solid rgba(232,97,74,0.2);
+      border-radius: 6px;
+      font-family: 'DM Sans', sans-serif;
+      background: var(--bloom-light);
+      color: var(--bloom-deep);
+      transition: border-color 0.3s, box-shadow 0.3s;
+    }
+    .form-control:focus {
+      border-color: var(--bloom-coral);
+      box-shadow: 0 0 0 3px rgba(232,97,74,0.12);
+      background: #fff;
+    }
+    .form-control.is-valid { border-color: #32b464; }
+    .form-control.is-invalid { border-color: #e8614a; }
+    .invalid-feedback { font-size: 0.8rem; }
+
+    .btn-coral { background: var(--bloom-coral); color: #fff; border: none; padding: 0.9rem 2.5rem; font-weight: 500; font-size: 0.95rem; border-radius: 4px; letter-spacing: 0.5px; transition: all 0.3s ease; display: inline-flex; align-items: center; gap: 0.5rem; cursor: pointer; font-family: 'DM Sans', sans-serif; width: 100%; justify-content: center; }
+    .btn-coral:hover { background: var(--bloom-warm); transform: translateY(-2px); box-shadow: 0 8px 25px rgba(232,97,74,0.35); }
+    .btn-coral:disabled { background: #ccc; cursor: not-allowed; transform: none; box-shadow: none; }
+
+    /* SUCCESS MESSAGE */
+    .success-message {
+      display: none;
+      background: rgba(50,180,100,0.1);
+      border: 1.5px solid rgba(50,180,100,0.3);
+      border-radius: 8px;
+      padding: 1.5rem;
+      text-align: center;
+      margin-top: 1rem;
+    }
+    .success-message.show { display: block; animation: fadeInUp 0.5s ease forwards; }
+    .success-message .material-icons { color: #32b464; font-size: 2.5rem; margin-bottom: 0.5rem; }
+    .success-message h5 { color: #1a7a40; font-family: 'Playfair Display', serif; }
+    .success-message p { color: var(--bloom-muted); font-size: 0.9rem; margin: 0; }
+
+    /* CTA STRIP */
+    .cta-strip { background: var(--bloom-deep); padding: 5rem 0; text-align: center; }
+    .cta-strip h2 { font-family: 'Playfair Display', serif; color: #fff; font-size: clamp(1.8rem, 4vw, 3rem); letter-spacing: -1.5px; margin-bottom: 1rem; }
+    .cta-strip p { color: rgba(255,255,255,0.6); margin-bottom: 2rem; }
+    .btn-coral-outline { background: transparent; border: 2px solid var(--bloom-coral); color: var(--bloom-coral); padding: 0.85rem 2rem; border-radius: 4px; font-weight: 500; text-decoration: none; display: inline-flex; align-items: center; gap: 0.5rem; transition: all 0.3s; font-family: 'DM Sans', sans-serif; font-size: 0.95rem; }
+    .btn-coral-outline:hover { background: var(--bloom-coral); color: #fff; }
+
+    footer { background: var(--bloom-deep); color: rgba(255,255,255,0.6); padding: 2rem 0; text-align: center; font-size: 0.88rem; border-top: 1px solid rgba(255,255,255,0.05); }
+    footer .footer-name { font-family: 'Playfair Display', serif; color: #fff; font-size: 1.4rem; margin-bottom: 0.5rem; }
+    footer .social-links { display: flex; justify-content: center; gap: 1rem; margin: 1rem 0; }
+    footer .social-links a { width: 36px; height: 36px; border: 1px solid rgba(255,255,255,0.2); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: rgba(255,255,255,0.6); transition: all 0.3s; text-decoration: none; }
+    footer .social-links a:hover { border-color: var(--bloom-coral); color: var(--bloom-coral); }
+
+    .fade-in { opacity: 0; transform: translateY(25px); transition: all 0.8s ease; }
+    .fade-in.visible { opacity: 1; transform: translateY(0); }
+    @keyframes fadeInUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+
+    @media (max-width: 768px) {
+      .contact-form-wrap { padding: 1.5rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav class="navbar navbar-expand-lg">
+    <div class="container">
+      <a class="navbar-brand" href="index.html">Blossom<span>.</span></a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse justify-content-end" id="navMenu">
+        <ul class="navbar-nav gap-1">
+          <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+          <li class="nav-item"><a class="nav-link" href="portfolio.html">Portfolio</a></li>
+          <li class="nav-item"><a class="nav-link active" href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <section class="page-hero">
+    <div class="container position-relative" style="z-index:1">
+      <span class="page-hero-label">Get In Touch</span>
+      <h1>Let's <span style="color:var(--bloom-coral)">Connect</span></h1>
+      <p>I'm always open to conversations about web design, collaborations, or just a friendly hello!</p>
+    </div>
+  </section>
+
+  <!-- CONTACT SECTION -->
+  <section class="contact-section">
+    <div class="container">
+      <div class="row g-5">
+
+        <!-- LEFT: Info -->
+        <div class="col-lg-4 fade-in">
+          <span class="section-label">Contact Info</span>
+          <h2 class="section-title">Reach Out</h2>
+          <div class="section-divider"></div>
+          <p style="color:var(--bloom-muted); line-height:1.8; margin-bottom:2rem;">
+            Whether you have a question, want to collaborate on a project, or just want to say hi — my inbox is open!
+          </p>
+
+          <div class="contact-info-card">
+            <div class="contact-icon"><span class="material-icons">mail</span></div>
+            <div>
+              <div class="contact-info-label">Email</div>
+              <div class="contact-info-val">blossom@example.com</div>
+            </div>
+          </div>
+
+          <div class="contact-info-card">
+            <div class="contact-icon"><span class="material-icons">location_on</span></div>
+            <div>
+              <div class="contact-info-label">Location</div>
+              <div class="contact-info-val">Nigeria</div>
+            </div>
+          </div>
+
+          <div class="contact-info-card">
+            <div class="contact-icon"><span class="material-icons">school</span></div>
+            <div>
+              <div class="contact-info-label">Program</div>
+              <div class="contact-info-val">IFT 203 · Web Technology</div>
+            </div>
+          </div>
+
+          <div class="contact-info-card">
+            <div class="contact-icon"><span class="material-icons">code</span></div>
+            <div>
+              <div class="contact-info-label">GitHub</div>
+              <div class="contact-info-val">github.com/blossom</div>
+            </div>
+          </div>
+
+          <div class="availability">
+            <div class="avail-dot"></div>
+            Available for Projects
+          </div>
+        </div>
+
+        <!-- RIGHT: Form -->
+        <div class="col-lg-8 fade-in">
+          <div class="contact-form-wrap">
+            <span class="section-label">Send a Message</span>
+            <h3 style="font-family:'Playfair Display',serif; font-size:1.8rem; font-weight:900; letter-spacing:-1px; margin-bottom:0.5rem; margin-top:0.3rem;">Drop Me a Note</h3>
+            <p style="color:var(--bloom-muted); font-size:0.9rem; margin-bottom:2rem;">I typically respond within 24-48 hours.</p>
+
+            <form id="contactForm" novalidate>
+              <div class="row g-3">
+                <div class="col-md-6">
+                  <label for="firstName" style="font-size:0.8rem; color:var(--bloom-muted); text-transform:uppercase; letter-spacing:1px; margin-bottom:0.4rem; display:block;">First Name *</label>
+                  <input type="text" class="form-control" id="firstName" placeholder="e.g. Amara" required minlength="2"/>
+                  <div class="invalid-feedback">Please enter your first name (at least 2 characters).</div>
+                </div>
+                <div class="col-md-6">
+                  <label for="lastName" style="font-size:0.8rem; color:var(--bloom-muted); text-transform:uppercase; letter-spacing:1px; margin-bottom:0.4rem; display:block;">Last Name *</label>
+                  <input type="text" class="form-control" id="lastName" placeholder="e.g. Obi" required minlength="2"/>
+                  <div class="invalid-feedback">Please enter your last name (at least 2 characters).</div>
+                </div>
+                <div class="col-md-6">
+                  <label for="email" style="font-size:0.8rem; color:var(--bloom-muted); text-transform:uppercase; letter-spacing:1px; margin-bottom:0.4rem; display:block;">Email Address *</label>
+                  <input type="email" class="form-control" id="email" placeholder="name@example.com" required/>
+                  <div class="invalid-feedback">Please enter a valid email address.</div>
+                </div>
+                <div class="col-md-6">
+                  <label for="subject" style="font-size:0.8rem; color:var(--bloom-muted); text-transform:uppercase; letter-spacing:1px; margin-bottom:0.4rem; display:block;">Subject *</label>
+                  <input type="text" class="form-control" id="subject" placeholder="e.g. Collaboration Idea" required minlength="3"/>
+                  <div class="invalid-feedback">Please enter a subject (at least 3 characters).</div>
+                </div>
+                <div class="col-12">
+                  <label for="message" style="font-size:0.8rem; color:var(--bloom-muted); text-transform:uppercase; letter-spacing:1px; margin-bottom:0.4rem; display:block;">Message *</label>
+                  <textarea class="form-control" id="message" rows="5" placeholder="Tell me about your project or just say hello..." required minlength="20" style="resize:vertical;"></textarea>
+                  <div class="invalid-feedback">Please write a message (at least 20 characters).</div>
+                  <small id="charCount" style="color:var(--bloom-muted); font-size:0.78rem; float:right; margin-top:0.3rem;">0 characters</small>
+                </div>
+                <div class="col-12">
+                  <button type="submit" class="btn-coral" id="submitBtn">
+                    <span class="material-icons" style="font-size:1.1rem">send</span>
+                    Send Message
+                  </button>
+                </div>
+              </div>
+            </form>
+
+            <div class="success-message" id="successMsg">
+              <span class="material-icons">check_circle</span>
+              <h5>Message Sent!</h5>
+              <p>Thanks for reaching out! I'll get back to you as soon as possible.</p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA STRIP -->
+  <section class="cta-strip">
+    <div class="container">
+      <h2>Ready to build something<br><span style="color:var(--bloom-coral)">beautiful together?</span></h2>
+      <p>Let's turn your ideas into a polished web experience.</p>
+      <a href="portfolio.html" class="btn-coral-outline">
+        <span class="material-icons" style="font-size:1.1rem">work</span> See My Work First
+      </a>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      <div class="footer-name">Blossom.</div>
+      <div class="social-links">
+        <a href="#"><span class="material-icons" style="font-size:1rem">code</span></a>
+        <a href="#"><span class="material-icons" style="font-size:1rem">alternate_email</span></a>
+        <a href="#"><span class="material-icons" style="font-size:1rem">link</span></a>
+      </div>
+      <p>© 2025 Blossom. Built with Bootstrap 5 & Material Design · IFT 203 Final Lab Project</p>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    // Scroll animations
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((e, i) => {
+        if (e.isIntersecting) setTimeout(() => e.target.classList.add('visible'), i * 120);
+      });
+    }, { threshold: 0.1 });
+    document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+    // Character counter
+    const messageField = document.getElementById('message');
+    const charCount = document.getElementById('charCount');
+    messageField.addEventListener('input', () => {
+      const len = messageField.value.length;
+      charCount.textContent = len + ' character' + (len !== 1 ? 's' : '');
+      charCount.style.color = len >= 20 ? '#32b464' : 'var(--bloom-muted)';
+    });
+
+    // Real-time validation
+    function validateField(field) {
+      if (field.checkValidity()) {
+        field.classList.remove('is-invalid');
+        field.classList.add('is-valid');
+      } else {
+        field.classList.remove('is-valid');
+        field.classList.add('is-invalid');
+      }
+    }
+
+    document.querySelectorAll('#contactForm input, #contactForm textarea').forEach(field => {
+      field.addEventListener('blur', () => validateField(field));
+      field.addEventListener('input', () => {
+        if (field.classList.contains('is-invalid')) validateField(field);
+      });
+    });
+
+    // Form submission
+    document.getElementById('contactForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      let allValid = true;
+      this.querySelectorAll('input, textarea').forEach(field => {
+        if (!field.checkValidity()) {
+          field.classList.add('is-invalid');
+          allValid = false;
+        } else {
+          field.classList.add('is-valid');
+        }
+      });
+
+      if (allValid) {
+        const btn = document.getElementById('submitBtn');
+        btn.disabled = true;
+        btn.innerHTML = '<span class="material-icons" style="font-size:1.1rem; animation: spin 1s linear infinite">refresh</span> Sending...';
+
+        setTimeout(() => {
+          this.style.display = 'none';
+          document.getElementById('successMsg').classList.add('show');
+        }, 1500);
+      }
+    });
+  </script>
+</body>
+</html>
